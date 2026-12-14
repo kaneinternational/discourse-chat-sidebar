@@ -4,6 +4,13 @@ import KeyValueStore from "discourse/lib/key-value-store";
 const PREFERRED_POSITION_KEY = "preferred_position";
 const PREFERRED_POSITION_STORE_NAMESPACE = "chat_sidebar_";
 
+export const VALID_POSITIONS = [
+  "left",
+  "right",
+  "outside-left",
+  "outside-right",
+];
+
 export default class ChatSidebarUserPrefs extends Service {
   _store = new KeyValueStore(PREFERRED_POSITION_STORE_NAMESPACE);
 
@@ -16,6 +23,10 @@ export default class ChatSidebarUserPrefs extends Service {
   }
 
   prefersPosition(position) {
+    if (!VALID_POSITIONS.includes(position)) {
+      return;
+    }
+
     this.removeBodyClassname(this.preferredPosition);
 
     this._store.set({
@@ -27,7 +38,8 @@ export default class ChatSidebarUserPrefs extends Service {
   }
 
   get preferredPosition() {
-    return this._store.get(PREFERRED_POSITION_KEY);
+    const position = this._store.get(PREFERRED_POSITION_KEY);
+    return VALID_POSITIONS.includes(position) ? position : null;
   }
 
   addBodyClassname(position) {

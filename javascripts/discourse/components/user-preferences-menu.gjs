@@ -4,6 +4,7 @@ import { action } from "@ember/object";
 import { service } from "@ember/service";
 import { i18n } from "discourse-i18n";
 import ComboBox from "select-kit/components/combo-box";
+import { VALID_POSITIONS } from "../services/chat-sidebar-user-prefs";
 
 export default class UserPreferencesMenu extends Component {
   @service chatSidebar;
@@ -15,13 +16,10 @@ export default class UserPreferencesMenu extends Component {
     settings.chat_sidebar_position;
 
   get filterDropdownContent() {
-    const settings = ["left", "right", "outside-left", "outside-right"];
-    return settings.map((setting) => {
-      return {
-        id: setting,
-        name: setting,
-      };
-    });
+    return VALID_POSITIONS.map((position) => ({
+      id: position,
+      name: position,
+    }));
   }
 
   @action
