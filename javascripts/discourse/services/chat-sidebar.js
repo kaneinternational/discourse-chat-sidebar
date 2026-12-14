@@ -9,6 +9,8 @@ const ELEMENT_SELECTORS = {
   chatDrawer: ".chat-drawer-outlet-container .chat-drawer",
 };
 
+const FULL_WIDTH_MIN_CONTENT_WIDTH = 1000;
+
 export const PLUGIN_ID = "chat-sidebar";
 
 export default class ChatSidebar extends Service {
@@ -189,6 +191,10 @@ export default class ChatSidebar extends Service {
 
     this.#resetStyle();
 
+    if (this.#isFullWidthLayout()) {
+      return this.#validFullWidthBreakpoint(scrollbarWidth);
+    }
+
     if (
       window.matchMedia(
         `(min-width: calc(${this.elements.mainOutletWrapper.offsetWidth}px + ${settings.chat_sidebar_width} + ${chatSidebarGap}px + ${scrollbarWidth}px)`
@@ -274,6 +280,46 @@ export default class ChatSidebar extends Service {
     return false;
   }
 
+  #isFullWidthLayout() {
+    switch (settings.chat_sidebar_full_width) {
+      case "always":
+        return true;
+      case "never":
+        return false;
+    }
+
+    const maxWidth = this.computedStyles.mainOutletWrapper?.maxWidth;
+    return maxWidth === "none" || !!maxWidth?.includes("%");
+  }
+
+  #validFullWidthBreakpoint(scrollbarWidth) {
+    if (settings.chat_sidebar_breakpoint !== "auto") {
+      if (window.innerWidth < parseInt(settings.chat_sidebar_breakpoint, 10)) {
+        return false;
+      }
+    } else if (
+      !window.matchMedia(
+        `(min-width: calc(${FULL_WIDTH_MIN_CONTENT_WIDTH}px + ${settings.chat_sidebar_width} + ${scrollbarWidth}px))`
+      ).matches
+    ) {
+      return false;
+    }
+
+    if (!this.elements.chatDrawer) {
+      return true;
+    }
+
+    const side = this.userPreferredPosition.includes("left")
+      ? "marginLeft"
+      : "marginRight";
+
+    // Core sets `width: 100%` on the wrapper, which would ignore the margin.
+    this.elements.mainOutletWrapper.style.width = "auto";
+    this.elements.mainOutletWrapper.style[side] = "var(--chat-sidebar-width)";
+
+    return true;
+  }
+
   #fetchElements(selectors) {
     for (const [key, value] of Object.entries(selectors)) {
       const element = document.querySelector(value);
@@ -309,6 +355,9 @@ export default class ChatSidebar extends Service {
 
     this.elements.mainOutletWrapper?.style.removeProperty("position");
     this.elements.mainOutletWrapper?.style.removeProperty("left");
+    this.elements.mainOutletWrapper?.style.removeProperty("margin-left");
+    this.elements.mainOutletWrapper?.style.removeProperty("margin-right");
+    this.elements.mainOutletWrapper?.style.removeProperty("width");
 
     this.#applyTransformX(
       this.elements.header,

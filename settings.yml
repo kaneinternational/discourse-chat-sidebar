@@ -12,6 +12,13 @@ chat_sidebar_position:
     - right
     - outside-left
     - outside-right
+chat_sidebar_full_width:
+  type: enum
+  default: "auto"
+  choices:
+    - auto
+    - always
+    - never
 chat_sidebar_theme_style:
   type: list
   list_type: simple
