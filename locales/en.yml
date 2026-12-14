@@ -15,6 +15,12 @@ en:
         <li><strong>outside-right</strong>: Stick to the right side of the window</li></ul>
         <p><strong>left</strong> and <strong>right</strong> act like a sidebar is part of your content. All the elements together are centered.</p>
         <p><strong>outside-left</strong> and <strong>outside-right</strong> act like a floating sidebar. The content shifts to maintain centered position, ensuring the sidebar doesn't overlap.  </p>
+      chat_sidebar_full_width: |
+        Support for full-width layouts, where the content fills the window.<br /><ul>
+        <li><strong>auto</strong>: Detect a full-width layout when the content's max-width is <code>none</code> or a percentage</li>
+        <li><strong>always</strong>: Always treat the layout as full width</li>
+        <li><strong>never</strong>: Never treat the layout as full width</li></ul>
+        <p>In full-width mode, the content shrinks to make room for the chat sidebar on its side of the window. With an <strong>auto</strong> breakpoint, the sidebar appears when at least 1000px remain for the content.</p>
       chat_sidebar_theme_style: |
         When possible, use the current theme style on these <strong>chat sidebar position</strong>s. <br />
         <p>Available only for most of the popular themes.<br />
