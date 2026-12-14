@@ -40,11 +40,13 @@ export default apiInitializer((api) => {
   if (currentTheme) {
     // Not the most reliable way. Theme name can be changed.
     // Since it's an optional setting, it's fine.
-    document.body.classList.add(
-      `theme__${dasherize(currentTheme.name.trim())
-        .replace(/-theme$/, "")
-        .replace(/'/, "")}`
-    );
+    const themeSlug = dasherize(currentTheme.name.trim())
+      .replace(/-theme$/, "")
+      .replace(/['\s]/g, "");
+
+    if (themeSlug) {
+      document.body.classList.add(`theme__${themeSlug}`);
+    }
   }
 
   if (settings.chat_sidebar_allow_user_preference) {
